@@ -1,0 +1,42 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp16
+{
+    internal class Program
+    {
+        class Message
+        {
+            public virtual void Send()
+            {
+                Console.WriteLine("Сообщение отправлено.");
+            }
+        }
+        class Email :  Message
+        {
+            public override void Send()
+            {
+                Console.WriteLine("Email отправлен!");
+            }
+        }
+        class SMS : Message
+        {
+            public override void Send()
+            {
+                Console.WriteLine("SMS отправлено!");
+            }
+        }
+        static void Main(string[] args)
+        {
+            Message[] band = { new Email(), new SMS(), new Message() };
+            foreach (var a in band)
+            {
+                a.Send();
+            }
+        }
+}
+}

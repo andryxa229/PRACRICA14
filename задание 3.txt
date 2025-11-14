@@ -1,0 +1,42 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp16
+{
+    internal class Program
+    {
+        class Food
+        {
+            public virtual void Eat()
+            {
+                Console.WriteLine("Едим...");
+            }
+        }
+        class Pizza:  Food
+        {
+            public override void Eat()
+            {
+                Console.WriteLine("Едим пиццу!");
+            }
+        }
+        class Burger: Food
+        {
+            public override void Eat()
+            {
+                Console.WriteLine("Едим бургер!");
+            }
+        }
+        static void Main(string[] args)
+        {
+            Food[] band = { new Pizza(), new Burger(), new Food() };
+            foreach (var a in band)
+            {
+                a.Eat();
+            }
+        }
+    }
+}
